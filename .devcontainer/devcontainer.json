@@ -1,0 +1,31 @@
+{
+  "name": "D-04: Volumes und Persistenz",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true,
+      "dockerDashComposeVersion": "v2"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "streetsidesoftware.code-spell-checker-german"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.fontSize": 14,
+        "workbench.startupEditor": "readme"
+      }
+    }
+  },
+  "postCreateCommand": "echo '✅ Umgebung bereit!' && docker --version && echo '' && echo '👉 Starte mit: cat README.md'",
+  "forwardPorts": [5432, 8080],
+  "portsAttributes": {
+    "5432": { "label": "PostgreSQL", "onAutoForward": "notify" },
+    "8080": { "label": "Web-App", "onAutoForward": "notify" }
+  },
+  "remoteUser": "vscode"
+}
